@@ -1,0 +1,5 @@
+Model,Embedding size,Test Subject 1 (S),Test Subject 2 (G),Test Subject 3 (I)
+S-Face,128,96.5,17,56
+FaceNet512,512,96.5,45,62.5
+VGG-Face,2622,87.5,14,26.5
+DeepFace,4096,10.5,11,27

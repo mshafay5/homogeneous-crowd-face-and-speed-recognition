@@ -1,0 +1,20 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Introduction}
+With the growing concern over public safety, the world has realized the need to develop advanced systems for public monitoring. Conventional monitoring systems are inefficient and usually involve manual surveillance by a human through a camera. Deep Learning is a state-of-the-art method used in developing automated surveillance systems to observe the environment through various tasks such as detection, identification, tracking, etc. One primary application of DL in surveillance systems is facing recognition, which can be broken down into three main tasks: 1) face detection, 2) face alignment, and 3) face recognition. \par
+Face detection involves estimating the position and the extent to which a face is localized in an image or video. DL methods perform this task by finding the bounding boxes surrounding the faces. The detection must be robust, as it is the first step in a broader face recognition system. After face detection, the landmarks are estimated to be used for face alignment. Aligning the face to a canonical position is beneficial for face recognition. The last step in face recognition is identifying a face by mapping it to a database of known faces. \par
+
+Face recognition has received tremendous significance recently due to its wide range of applications. Companies around the globe are abandoning traditional fingerprint and iris based security systems in favor of AI-based facial recognition technology. The primary reason behind this prominence is the realistic and contactless biometric features of the face, making it a better choice for human identification through a camera. The growing demand for facial recognition in security systems is encouraging, but it also turns out to be challenging due to issues that continuously hamper its delivery quality. These difficulties arise particularly in unconstrained environments where the situations usually become unsupportive. Various factors such as illumination, pose of face, occlusions (beard, mustache, mask, cap, glasses, etc.), facial expressions, image/video resolution, etc., can significantly limit the potential of facial recognition systems. \par
+Facial recognition becomes even more challenging in a crowd where numerous people are simultaneously present in an image/video. The masses are usually monitored through distant cameras, i.e., security cameras attached to walls at a height, aerial drones, etc. In such cases, people appear to be far away from the camera, making the sizes of their faces small with low resolution. Moreover, in a crowd, people usually get occluded by each other making it difficult for a system to detect the face. This project proposes a system to recognize faces in a crowd using drone footage. The main contribution of our work is the consideration of the following challenges, which are usually overlooked by existing face recognition systems. \par
+\begin{enumerate}
+    \item The videos consist of numerous people with the same appearance, that is, wearing dresses, head covers, and masks of the same type and colour.
+    \item Videos were recorded using a drone with a distant appearance of people (small faces).
+    \item We introduced intrapersonal variability in the videos, i.e., the same person with and without glasses, mask, etc.
+    \item We also considered variability in the crowd as a whole, i.e., sparse and compact groups, intruders, regular and irregular movement, etc.
+\end{enumerate}
+
+Face recognition was performed in two significant steps, face detection and face identification. For the first step, we deployed Multi-Cascade Convolutional Neural Network (MTCNN), which outputs the bounding boxes for face locations. The output of the MTCNN is fed to another model to identify the faces. For this purpose, we evaluated and compared four models: DeepFace, VggFace, S-Face and FaceNet.
+
+
+\end{document}

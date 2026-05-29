@@ -1,0 +1,54 @@
+\documentclass[12pt,a4paper]{article}
+\linespread{1}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+%\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage{subfiles}
+\usepackage{lipsum}
+\usepackage[a4paper,vmargin={20mm,20mm},hmargin={25mm,25mm}]{geometry}
+\graphicspath{{images/}{../images/}}
+
+%\addtolength{\oddsidemargin}{-0.75in}
+%\addtolength{\evensidemargin}{-1.25in}
+%\addtolength{\textwidth}{1.25in}
+
+%\addtolength{\topmargin}{-1in}
+%\addtolength{\textheight}{1.75in}
+
+%-----------------------------------------------------------
+
+\begin{document}
+
+
+\subfile{sections/01-titlepage}
+\maketitle
+\clearpage
+%\subfile{sections/02-abstract}
+
+\tableofcontents
+% \clearpage
+% \listoffigures
+% \clearpage
+% \listoftables
+ \clearpage
+
+\pagenumbering{arabic}
+
+%\subfile{sections/03-purpose}
+\subfile{sections/02-introduction}
+\subfile{sections/03-literature}
+%subfile{sections/04-analysis}
+\subfile{sections/05-methodology}
+\subfile{sections/06-results}
+\subfile{sections/07-conclusion}
+
+%\section{References}
+\bibliographystyle{unsrt}
+\bibliography{refs.bib}
+\clearpage
+
+\end{document}

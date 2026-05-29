@@ -1,0 +1,48 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\section{Methodology}
+
+
+Deepface is a Python framework for fast face identification and facial attribute evaluation (age, gender, emotion, and race). It is a hybrid facial recognition framework encapsulating cutting-edge models such as VGG-Face, Google FaceNet, OpenFace, Facebook DeepFace, SFace etc. Experiments demonstrate that humans have 97.53\% accuracy on facial recognition tests, whereas these aforementioned models have already attained and surpassed that level of accuracy. In this section, we discuss the methodology and pipeline of the project. Figure \ref{fig:flowchart} shows the framework for facial recognition. We use the PyTorch Deepface for this purpose. The image database contains $m = 1:M$, where $M$ is one person's total number of images, and the selected deep-face model generates a total of $M$ embeddings each of size $c$. The video frames are the individual frames extracted from the test video. Each video consists of multiple faces, and the goal is to find the face of the person in the database. The idea is to calculate the embeddings of all the faces in the video frames, compare each embedding with all the embeddings in the database, select the one with the least distance or the most similarity, and draw a bounding box around the selected face. The size of the embeddings of the video frames is similar to the size of the embeddings of the images from the database. Multi-Task CNN (MTCNN) is a deep learning-based model for detecting faces in the video frame. We extract $n = 1:N$ faces from a video frame $F_i$ ($i^t^h$ frame of the video, $i = 1:P$, $P$ being the total number of frames), where $N$ is the total number of faces in a frame. The deep-face model generates $N$ embeddings for each size frame $c$. The next step in this pipeline is the similarity calculation after computing the embeddings of the image database and video frames. The cosine is used for computing the similarity, as a higher cosine value is linked to a higher match. It calculates the alignment of two vectors.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=2\textheight,keepaspectratio]{images/framework.png}
+    \caption{Block Diagram of the proposed scheme. The cosine function is used for calculating the similarity and voting across the database images to select one final face in the frame.}
+    \label{fig:flowchart}
+\end{figure}
+
+The similarity matrix is calculated for each frame using cosine distance, and the face selection algorithm is shown in figure \ref{fig:voting}. The corresponding face is selected for each image in the database, the face with the highest number of votes is selected, and a bounding box is drawn across the selected face. We calculate the recognition rate for all frames using intersection-over-union via thresholding.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=2\textheight,keepaspectratio]{images/voting.png}
+    \caption{The voting algorithm: Similarity is calculated for each face in the video frame across the database images. The maximum similarity is calculated across all the frame faces for each database face, and the one with the most repetitions is selected as the matched face.}
+    \label{fig:voting}
+\end{figure}
+
+
+\subsection{Speed Detection}
+The speed of the detected person can be calculated using the bounding box measurements. We used the average face length and compared it with the height of the detected bounding box, representing the face's length in pixels. Using this information, we calculated the centimetres covered by each pixel. The frame rate of the video is 30 frames per second, so we calculated the time change using ten consecutive frames. We used the euclidian distance between the points from the top left corner of the first and tenth frames to calculate the distance in pixels, which can be converted into meters using centimetres per pixel, as seen in the equations below. The speed is finally calculated as equal to the distance travelled over time.
+
+
+\begin{equation*}
+     centimetresPerPixel = \frac{normalFaceSize}{lengthOfBoundBox}
+\end{equation*}
+\begin{equation*}
+   deltaT = deltaFrames / fps
+\end{equation*}
+\begin{equation*}
+     DistanceInMeters = \frac{EuclideanDistance * centimetresPerPixel}{100}
+\end{equation*}
+\begin{equation*}
+    speed = \frac{DistanceInMeters}{deltaT}
+\end{equation*}
+
+
+\subsection{Data Details}
+The videos, on average, consist of thousand frames, where the subjects start moving towards the camera in the beginning. Hence, the initial frames of every video have a very small facial exposure, making it difficult for the detector to detect faces. But to compute the embeddings for all the frames is computationally very expensive. Hence, we picked 50 consecutive frames from four different time-frames of the video, making it 200 frames per video to be analyzed, covering all the situations. Facebook's Deep Face generates the embedding vector of size 4096 elements. It is computationally more expensive than the remaining models and, in our case, often returns a sparse vector for different faces, leading to faulty outcomes.
+
+
+
+
+\end{document}

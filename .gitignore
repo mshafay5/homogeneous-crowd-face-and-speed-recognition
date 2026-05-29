@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.pytest_cache/
+
+# Generated outputs
+results/*
+!results/README.md
+*.log
+
+# Local videos and large intermediate exports
+videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Original unpolished working folders retained locally
+Final Code/
+Tex/
+
+# Local full report/presentation exports are retained outside the public repo.
+Report Face Recognition.pdf
+CVP Presentation.pptx
+docs/report/*.pdf
+docs/presentation/*.pptx
+
+# MATLAB temporary files
+*.asv
+*.m~
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Deep learning caches/checkpoints
+*.h5
+*.pt
+*.pth
+*.ckpt
+checkpoints/

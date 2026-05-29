@@ -1,0 +1,10 @@
+deepface
+mtcnn
+tensorflow
+numpy
+scipy
+Pillow
+shapely
+pandas
+matplotlib
+opencv-python

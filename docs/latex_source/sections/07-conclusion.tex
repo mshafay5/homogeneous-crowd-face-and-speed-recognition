@@ -1,0 +1,43 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\section{Results and Conclusion} \label{sec:conclusion}
+As from table \ref{tab:results}, it can be seen that on one of the test subjects, a few deep learning models performed better than the rest. Test subject 1 appears clearly in all the video frames, while test subject 2 and test subject 3 are not visible in multiple frames because another subject blocks the camera view. Since such frames are also part of the testing data set as we used the consecutive frames, this leads to misclassification, hence a lesser recognition rate. In addition, the test subjects are very small in the initial seconds of the videos, making it difficult for the model to extract the embeddings correctly.
+
+
+
+\begin{table}[h!]
+\caption{Table showing the recognition rate for corresponding models and embedding details}
+\begin{adjustbox}{width=\columnwidth,center}
+\begin{tabular}{cc|ccc}
+\hline
+\multicolumn{2}{c|}{\textbf{Model Details}}                      & \multicolumn{3}{c}{\textbf{Recognition Rate}}                                                               \\ \hline
+\textbf{Face Recognition Model} & \textbf{Size of Embedding (c)} & \textbf{Test Subject 1 (S)} & \multicolumn{1}{c}{\textbf{Test Subject 2 (G)}} & \textbf{Test Subject 3 (I)} \\ \hline
+S-Face                          & 128                            &  \textbf{96.5}                           &  17                                               &            56                \\ \hline
+Face Net 512                    & 512                            & \textbf{ 96.5}                          &  \textbf{45}                                               &    \textbf{62.5}                        \\ \hline
+VGG Face                        & 2622                           & 87.5                           & 14                                                &       26.5                 \\ \hline
+Deep Face                       & 4096                           &   10.5                       & \multicolumn{1}{c}{11}                            & \multicolumn{1}{c}{27}        \\ \hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:results}
+\end{table}
+
+This leads to improper calculation of similarity, and hence the overall outcome of the model is compromised. Secondly, the intra-subject similarity of faces in this scenario also plays a vital role in downgrading the facial recognition performance of the model. The resemblance of overall clothing put a considerable challenge on the model to detect individual faces. We faced such a challenge in the dense scenario where people moved compactly as the facial detection model failed to find all the faces in the video. The above-mentioned failure cases conclude that there is a need for the development of facial detection models which can work in the uniform dressing environment, which is quite typical in the middle-east region.
+
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=2\textheight,keepaspectratio]{images/modelOut.png}
+    \caption{Model outcomes in the form of Bounding Box. The green box shows the misclassification, while the blue box shows the correctly classified face}
+    \label{fig:modelOut}
+\end{figure}
+
+\subsection{Speed Calculation}
+
+For our case, we measured it to be equal to \textbf{3.9} kilometres per hour. This value is relatively inaccurate as the length of the face used is an average length, and the bounding box detected by the model may have inaccuracies. Still, this method can estimate the person's speed in the bounding box. The actual speed is measured using the length of the tennis court in which the person of interest (PoI) is walking. Using a stopwatch, we measured the time taken by the PoI to cross the specific area of the tennis court. The length of that specific tennis court area is measured as \textbf{5.49} meters. The time  taken by PoI to cover this \textbf{5.49} meters is equal to 6.95 seconds (Average of 3 measurements). Hence, the actual speed of the person is equal to the distance covered over time, which comes out to be 0.78 meters per second (\textbf{2.8} kilometres per hour). The error with our method comes out to be \textbf{28\%}, which is a relatively tremendous value. To improve this measurement using bounding boxes, we need to set a standard reference instead of a face length, as it will keep changing as the person moves closer to the camera.
+
+\end{document}
+
+
+
+\clearpage
